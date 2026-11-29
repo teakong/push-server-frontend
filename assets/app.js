@@ -1812,9 +1812,17 @@
       openModal('qrModal');
     }
   });
-  function openGroupUrl() { openChannelGroupChat(qrChannel); }
+  el('demoPushUrl').addEventListener('click', function (ev) {
+    ev.preventDefault();
+    openChannelGroupChat(demoChannel);
+  });
+  function openGroupUrl(ev) {
+    if (ev) { ev.preventDefault(); }
+    var records = recordsUrl(qrChannel && qrChannel.qrCodeUrl);
+    if (records) { window.open(records, '_blank', 'noopener'); }
+  }
   el('groupUrl').addEventListener('click', openGroupUrl);
-  el('groupUrl').addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); openGroupUrl(); } });
+  el('groupUrl').addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { openGroupUrl(ev); } });
 
   applyI18n();
   readCodeFromUrl();
